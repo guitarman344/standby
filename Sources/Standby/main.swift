@@ -1,5 +1,9 @@
 import AppKit
 
+/// Testo nella lingua del Mac: italiano se è la lingua preferita, altrimenti inglese.
+let isItalian = Locale.preferredLanguages.first?.lowercased().hasPrefix("it") ?? true
+func tr(_ it: String, _ en: String) -> String { isItalian ? it : en }
+
 /// Comandi di risparmio energia di macOS (non servono permessi di amministratore).
 enum Power {
     static func pmset(_ args: [String]) {
@@ -25,23 +29,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
-            let image = NSImage(systemSymbolName: "moon.zzz", accessibilityDescription: "Metti in stop")
+            let image = NSImage(systemSymbolName: "moon.zzz", accessibilityDescription: tr("Metti in stop", "Sleep now"))
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "Clic: metti il Mac in stop (clic destro per il menu)"
+            button.toolTip = tr("Clic: metti il Mac in stop (clic destro per il menu)", "Click: put the Mac to sleep (right-click for the menu)")
             button.target = self
             button.action = #selector(clicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
 
-        let sleep = NSMenuItem(title: "Metti in stop", action: #selector(sleepNow), keyEquivalent: "")
+        let sleep = NSMenuItem(title: tr("Metti in stop", "Sleep now"), action: #selector(sleepNow), keyEquivalent: "")
         sleep.target = self
         menu.addItem(sleep)
-        let display = NSMenuItem(title: "Spegni solo lo schermo", action: #selector(displayOff), keyEquivalent: "")
+        let display = NSMenuItem(title: tr("Spegni solo lo schermo", "Turn off display only"), action: #selector(displayOff), keyEquivalent: "")
         display.target = self
         menu.addItem(display)
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Esci da Standby", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: tr("Esci da Standby", "Quit Standby"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     @objc private func clicked(_ sender: NSStatusBarButton) {

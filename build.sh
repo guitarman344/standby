@@ -14,5 +14,5 @@ if [[ "${1:-}" == "--install" ]]; then
   rm -rf "$HOME/Applications/Standby.app"
   cp -R "$APP" "$HOME/Applications/"
   open "$HOME/Applications/Standby.app"
-  echo "Installata in ~/Applications/Standby.app"
+  echo "Installata / Installed: ~/Applications/Standby.app"
 fi
